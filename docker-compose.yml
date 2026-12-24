@@ -1,0 +1,20 @@
+services:
+  acmevoice-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: acmevoice_generic_backend_api
+    env_file: .env
+    ports:
+      - "8031:8031"
+    restart: unless-stopped
+    environment:
+    - DB_USERNAME=${DB_USERNAME:-admin}
+    - DB_PASSWORD=${DB_PASSWORD:-AcmeaiPharma@123}
+    - DB_HOST=${DB_HOST:-203.0.113.10}
+    - DB_PORT=${DB_PORT:-27017}
+    - DB_NAME=${DB_NAME:-acmevoice_db}
+    - MONGO_AUTHDB=${MONGO_AUTHDB:-admin}
+    - MONGODB_URI=${MONGODB_URI:-}
+    - MONGO_URI=${MONGO_URI:-}
+    - MONGO_URI_CALLLOGS=${MONGO_URI_CALLLOGS:-}
